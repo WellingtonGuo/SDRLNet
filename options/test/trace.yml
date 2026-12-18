@@ -1,0 +1,5 @@
+_base_: test.yml
+name: SDRLNet_trajectory
+trace:
+  index: 0
+  steps: [20, 15, 10, 5, 1]

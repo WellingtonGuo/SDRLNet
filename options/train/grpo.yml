@@ -1,0 +1,95 @@
+name: SDRLNet_grpo
+stage: grpo
+device: auto
+manual_seed: 42
+
+network_g:
+  width: 32
+  scale: 4
+  latent: 8
+  multipliers: [1, 2, 4, 4]
+  heads: 4
+  grid: 8
+  steps: 20
+  schedule: cosine
+  noise: 0.2
+  sigma: 0.015
+  pan_mode: learned
+  decouple: true
+  srb: true
+  rce: true
+  bins: 16
+  window: 7
+  rcm: true
+  gradient_checkpointing: true
+
+datasets:
+  train:
+    dataroot_lq: datasets/grpo/LR
+    divisor: 1.0
+    layout: auto
+    manifest: null
+    lq_size: 128
+    use_hflip: true
+    use_rot: true
+    batch_size_per_gpu: 1
+    num_worker_per_gpu: 4
+
+path:
+  experiments_root: experiments
+  resume_state: null
+  pretrain_network_g: experiments/SDRLNet_reference/net_g_latest.pth
+  param_key_g: params
+
+train:
+  total_iter: 30000
+  grad_clip: 1.0
+  ema_decay: 0.999
+  eta_min: 0.0
+  vae_kl: 0.0
+  optim_g:
+    lr: 0.00001
+    betas: [0.9, 0.999]
+    weight_decay: 0.01
+  grpo:
+    group_size: 4
+    clip: 0.1
+    lambda_ref: 0.004
+    epochs: 2
+    replay_batch: 1
+
+reward:
+  backend: paper
+  temperature: 0.1
+  max_pairs: 256
+  metric_batch: 1
+  weights:
+    iqa: 1.0
+    spatial: 1.0
+    spectral: 1.0
+    decomposition: 1.0
+  maniqa:
+    type: pyiqa
+  nr_hsiqa:
+    type: nr_hsiqa
+    path: weights/nr_hsiqa.pth
+  satmae:
+    type: satmae
+    group: 0
+    heads: null
+    path: weights/satmae.pth
+    image_size: 224
+    band_indices: [2, 1, 0, 3]
+    mean: [0.485, 0.456, 0.406, 0.45]
+    std: [0.229, 0.224, 0.225, 0.225]
+
+val:
+  val_freq: 1000
+  best_metric: psnr
+  sample: false
+  metrics: {}
+
+logger:
+  print_freq: 100
+  save_checkpoint_freq: 5000
+  use_tb_logger: false

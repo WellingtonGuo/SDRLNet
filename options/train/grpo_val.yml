@@ -1,0 +1,13 @@
+_base_: grpo.yml
+name: SDRLNet_grpo_val
+datasets:
+  val:
+    dataroot_lq: datasets/validation/LR
+    dataroot_gt: datasets/validation/HR
+    divisor: 1.0
+val:
+  val_freq: 1000
+  best_metric: psnr
+  sample: false
+logger:
+  use_tb_logger: true

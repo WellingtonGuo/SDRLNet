@@ -1,0 +1,16 @@
+_base_: reference.yml
+name: SDRLNet_reference_synthetic
+datasets:
+  train:
+    dataroot_lq: null
+    dataroot_gt: datasets/reference/HR
+    degradation:
+      blur: [0.6, 1.6]
+      kernel: 11
+      noise: [0.0, 0.01]
+      mode: bicubic
+      quantization: 4095
+  val:
+    dataroot_lq: datasets/validation/LR
+    dataroot_gt: datasets/validation/HR
+    divisor: 1.0

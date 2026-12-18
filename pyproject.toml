@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdrlnet"
+version = "1.0.0"
+description = "Spatial-spectral decoupled diffusion policies for four-band super-resolution"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = ["torch>=2.6", "numpy>=1.24", "PyYAML>=6", "tifffile>=2023.1.0"]
+
+[project.optional-dependencies]
+iqa = ["pyiqa>=0.1.13"]
+logging = ["tensorboard>=2.14"]
+
+[tool.setuptools.packages.find]
+include = ["sdrlnet*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

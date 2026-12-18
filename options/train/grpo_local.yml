@@ -1,0 +1,4 @@
+_base_: grpo.yml
+name: SDRLNet_grpo_local
+reward:
+  backend: local

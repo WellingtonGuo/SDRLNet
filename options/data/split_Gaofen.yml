@@ -1,0 +1,6 @@
+operation: split
+manual_seed: 42
+fraction: 0.8
+scene_separator: null
+root: datasets/Gaofen/LR
+output: splits/Gaofen

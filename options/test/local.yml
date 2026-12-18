@@ -1,0 +1,4 @@
+_base_: test.yml
+name: SDRLNet_test_local
+path:
+  pretrain_network_g: experiments/SDRLNet_grpo_local/net_g_latest.pth

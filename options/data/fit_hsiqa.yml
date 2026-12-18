@@ -1,0 +1,18 @@
+manual_seed: 42
+device: auto
+output: weights/nr_hsiqa.pth
+descriptor:
+  block: 64
+  scales: 3
+  orientations: 4
+  bands: [0, 1, 2, 3]
+dimensions: 24
+sources:
+  - root: datasets/SEN2VENUS/HR
+    manifest: splits/SEN2VENUS/train.txt
+    divisor: 1.0
+    count: 2000
+  - root: datasets/SEN2NAIP/HR
+    manifest: splits/SEN2NAIP/train.txt
+    divisor: 1.0
+    count: 2000

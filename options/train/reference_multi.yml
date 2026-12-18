@@ -1,0 +1,11 @@
+_base_: reference.yml
+name: SDRLNet_reference_multi
+datasets:
+  train:
+    sources:
+      - dataroot_lq: datasets/SEN2VENUS/LR
+        dataroot_gt: datasets/SEN2VENUS/HR
+        manifest: splits/SEN2VENUS/train.txt
+      - dataroot_lq: datasets/SEN2NAIP/LR
+        dataroot_gt: datasets/SEN2NAIP/HR
+        manifest: splits/SEN2NAIP/train.txt

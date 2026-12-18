@@ -1,0 +1,10 @@
+_base_: test.yml
+name: SDRLNet_real
+val:
+  metrics:
+    musiq: {type: pyiqa}
+    clipiqa: {type: pyiqa}
+    maniqa: {type: pyiqa}
+    nr_hsiqa:
+      type: nr_hsiqa
+      path: weights/nr_hsiqa.pth

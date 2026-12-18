@@ -1,0 +1,15 @@
+SDRLNet
+Spatial–Spectral Decoupled Reinforcement Learning for Single Multispectral Image Super-Resolution
+Quanyi Guo, Yuchang Si, Xin Tian, Rui Liu
+
+Based on the GDPO-SR project layout.
+GDPO-SR: Group Direct Preference Optimization for One-Step Generative Image Super-Resolution
+Qiaosi Yi, Shuai Li, Rongyuan Wu, Lingchen Sun, Zhengqiang Zhang, Lei Zhang
+Modified for four-band MSI data, spatial and spectral diffusion, GRPO training and YAML configuration.
+
+Research references for reward implementation
+Yang et al. No-Reference Hyperspectral Image Quality Assessment via Quality-Sensitive Features Learning.
+https://doi.org/10.3390/rs9040305
+Cong et al. SatMAE: Pre-training Transformers for Temporal and Multi-Spectral Satellite Imagery.
+https://github.com/sustainlab-group/SatMAE
+No third-party weights are distributed with this code.

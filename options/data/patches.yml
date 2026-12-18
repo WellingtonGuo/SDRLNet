@@ -1,0 +1,10 @@
+operation: patches
+dataset:
+  stage: reference
+  dataroot_lq: datasets/SEN2NAIP/LR
+  dataroot_gt: datasets/SEN2NAIP/HR
+  divisor: 1.0
+  manifest: splits/SEN2NAIP/train.txt
+size: 128
+stride: 128
+output: datasets/reference

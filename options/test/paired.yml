@@ -1,0 +1,7 @@
+_base_: test.yml
+name: SDRLNet_SEN2NAIP_synthetic
+datasets:
+  test:
+    dataroot_lq: datasets/SEN2NAIP/LR
+    dataroot_gt: datasets/SEN2NAIP/HR
+    manifest: splits/SEN2NAIP/test.txt

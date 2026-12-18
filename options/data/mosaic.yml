@@ -1,0 +1,9 @@
+operation: mosaic
+groups: datasets/pancollection/groups.txt
+LR:
+  root: datasets/pancollection/MS
+  divisor: 1.0
+PAN:
+  root: datasets/pancollection/PAN
+  divisor: 1.0
+output: datasets/m2p

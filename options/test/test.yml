@@ -1,0 +1,45 @@
+name: SDRLNet_test
+stage: test
+device: auto
+manual_seed: 42
+
+network_g:
+  width: 32
+  scale: 4
+  latent: 8
+  multipliers: [1, 2, 4, 4]
+  heads: 4
+  grid: 8
+  steps: 20
+  schedule: cosine
+  noise: 0.2
+  sigma: 0.015
+  pan_mode: learned
+  decouple: true
+  srb: true
+  rce: true
+  bins: 16
+  window: 7
+  rcm: true
+  gradient_checkpointing: true
+
+datasets:
+  test:
+    dataroot_lq: datasets/test/LR
+    divisor: 1.0
+    layout: auto
+    manifest: null
+    dataroot_gt: null
+
+path:
+  results_root: results
+  pretrain_network_g: experiments/SDRLNet_grpo/net_g_latest.pth
+  param_key_g: params
+
+val:
+  sample: true
+  tile: 0
+  overlap: 16
+  save_img: true
+  format: npy
+  metrics: {}

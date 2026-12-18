@@ -1,0 +1,6 @@
+_base_: grpo.yml
+name: SDRLNet_grpo_rgb_encoder
+reward:
+  satmae:
+    path: weights/satmae_rgb.pth
+    band_indices: null
