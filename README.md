@@ -6,6 +6,10 @@ SDRLNet reconstructs a four-band multispectral image at 4× the input resolution
 
 At each reverse diffusion step, the model measures how well the reconstruction preserves spatial structure and spectral information. These residuals guide the next step. During fine-tuning, Group Relative Policy Optimization (GRPO) ranks multiple reconstructions of the same input using four rewards for image quality, spatial consistency, spectral consistency, and spatial–spectral decomposition.
 
+## Weights
+
+Pretrained model weights will be released soon on Baidu Netdisk.
+
 ## Installation
 
 Use Python 3.10 or later and a PyTorch build compatible with your hardware. Run all commands from the repository root.
